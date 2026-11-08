@@ -34,7 +34,7 @@ Control **ESP32** and **Raspberry Pi Pico W** boards from the [BlueGrays](https:
 lib_deps = yemreeke/BlueGraysIoT
 ```
 
-Dependencies: [WebSockets](https://github.com/Links2004/arduinoWebSockets) (≥ 2.6), [ArduinoJson](https://arduinojson.org) (≥ 7.0), [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) (only for the sensor examples).
+Dependencies: [WebSockets](https://github.com/Links2004/arduinoWebSockets) (≥ 2.6), [ArduinoJson](https://arduinojson.org) (≥ 7.0), [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) (sensor examples), [Adafruit NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) (RgbStrip), [ESP32Servo](https://github.com/madhephaestus/ESP32Servo) (ServoCurtain on ESP32).
 
 ## Quick start
 
@@ -83,6 +83,9 @@ BlueGrays IoT: connected (Workroom)
 | [RoomStation](examples/RoomStation) | DHT22 + relay | Oda istasyonu |
 | [DoorSensor](examples/DoorSensor) | reed switch | Kapı / pencere |
 | [MotionCounter](examples/MotionCounter) | PIR HC-SR501 | Hareket algılayıcı |
+| [RgbStrip](examples/RgbStrip) | WS2812B strip | RGB LED şerit |
+| [SoilPump](examples/SoilPump) | soil moisture sensor + relay + mini pump | Toprak nemi + pompa |
+| [ServoCurtain](examples/ServoCurtain) | SG90 servo | Servo ile perde |
 
 ## API
 

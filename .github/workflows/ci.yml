@@ -42,6 +42,8 @@ jobs:
             - name: ArduinoJson
             - name: DHT sensor library
             - name: Adafruit Unified Sensor
+            - name: Adafruit NeoPixel
+            - name: ESP32Servo
           sketch-paths: |
             - examples
           enable-warnings-report: true

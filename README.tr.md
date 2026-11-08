@@ -32,7 +32,7 @@
 lib_deps = yemreeke/BlueGraysIoT
 ```
 
-Bağımlılıklar: [WebSockets](https://github.com/Links2004/arduinoWebSockets) (≥ 2.6), [ArduinoJson](https://arduinojson.org) (≥ 7.0), [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) (yalnız sensör örnekleri için).
+Bağımlılıklar: [WebSockets](https://github.com/Links2004/arduinoWebSockets) (≥ 2.6), [ArduinoJson](https://arduinojson.org) (≥ 7.0), [DHT sensor library](https://github.com/adafruit/DHT-sensor-library) (sensör örnekleri), [Adafruit NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) (RgbStrip), [ESP32Servo](https://github.com/madhephaestus/ESP32Servo) (ESP32'de ServoCurtain).
 
 ## Hızlı başlangıç
 
@@ -82,6 +82,9 @@ BlueGrays IoT: bağlandı (Çalışma odası)
 | [RoomStation](examples/RoomStation) | DHT22 + röle | Oda istasyonu |
 | [DoorSensor](examples/DoorSensor) | manyetik reed sensör | Kapı / pencere |
 | [MotionCounter](examples/MotionCounter) | PIR HC-SR501 | Hareket algılayıcı |
+| [RgbStrip](examples/RgbStrip) | WS2812B şerit | RGB LED şerit |
+| [SoilPump](examples/SoilPump) | toprak nem sensörü + röle + mini pompa | Toprak nemi + pompa |
+| [ServoCurtain](examples/ServoCurtain) | SG90 servo | Servo ile perde |
 
 ## Fonksiyonlar
 
