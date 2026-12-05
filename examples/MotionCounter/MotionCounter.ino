@@ -23,6 +23,8 @@ const char *WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
 #if defined(ARDUINO_ARCH_ESP32)
 const int PIR_PIN = 33;
+#elif defined(ARDUINO_ARCH_ESP8266)  // NodeMCU / Wemos D1 mini: GPIO numarası, kartta yazan D adı yorumda / GPIO number, the D label printed on the board in the comment
+const int PIR_PIN = 13;  // D7
 #else
 const int PIR_PIN = 13;
 #endif

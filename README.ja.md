@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-**ESP32** と **Raspberry Pi Pico W** を [BlueGrays](https://bluegrays.com) アプリから操作するための Arduino ライブラリです。スイッチ、スライダー、カラー選択、グラフ付きのリアルタイムなセンサー値を、暗号化された WebSocket でやり取りします。
+**ESP32**、**ESP8266**、**Raspberry Pi Pico W** を [BlueGrays](https://bluegrays.com) アプリから操作するための Arduino ライブラリです。スイッチ、スライダー、カラー選択、グラフ付きのリアルタイムなセンサー値を、暗号化された WebSocket でやり取りします。
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **日本語** · [Português](README.pt.md)
 
@@ -13,7 +13,7 @@
 - **制限はサーバー側。** デバイス数、変数、グラフ履歴、送信頻度はサーバーが管理します。スケッチを書き換えても回避できません。
 - **実際の使用に強い。** Wi-Fi とサーバーへの自動再接続、25 秒ごとの ping、オフライン中に測った値の再送、停電後のスイッチ状態の復元に対応しています。
 
-対応ボード：ESP32（esp32 コア 3.x）、Raspberry Pi Pico W / Pico 2 W（arduino-pico）。ESP8266 は対応予定です。
+対応ボード：ESP32（esp32 コア 3.x）、ESP8266（esp8266 コア 3.x：NodeMCU、Wemos D1 mini）、Raspberry Pi Pico W / Pico 2 W（arduino-pico）。
 
 ## インストール
 

@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-**ESP32** ve **Raspberry Pi Pico W** kartlarını [BlueGrays](https://bluegrays.com) uygulamasından yönet: anahtar, kaydırıcı, renk seçici ve grafikli canlı sensör değerleri, hepsi şifreli WebSocket üzerinden.
+**ESP32**, **ESP8266** ve **Raspberry Pi Pico W** kartlarını [BlueGrays](https://bluegrays.com) uygulamasından yönet: anahtar, kaydırıcı, renk seçici ve grafikli canlı sensör değerleri, hepsi şifreli WebSocket üzerinden.
 
 [English](README.md) · **Türkçe** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | ESP32 (Dev Module, WROOM, S3, C3) | [esp32 by Espressif](https://github.com/espressif/arduino-esp32) 3.x | destekleniyor |
 | Raspberry Pi Pico W / Pico 2 W | [arduino-pico by Earle Philhower](https://github.com/earlephilhower/arduino-pico) | destekleniyor |
-| ESP8266 | | planlanıyor |
+| ESP8266 (NodeMCU, Wemos D1 mini) | [esp8266 çekirdeği 3.x](https://github.com/esp8266/Arduino) | destekleniyor |
 
 ## Kurulum
 

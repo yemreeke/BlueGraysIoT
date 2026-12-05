@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-Controla placas **ESP32** y **Raspberry Pi Pico W** desde la app [BlueGrays](https://bluegrays.com): interruptores, deslizadores, selector de color y valores de sensores en vivo con gráficas, a través de un WebSocket cifrado.
+Controla placas **ESP32**, **ESP8266** y **Raspberry Pi Pico W** desde la app [BlueGrays](https://bluegrays.com): interruptores, deslizadores, selector de color y valores de sensores en vivo con gráficas, a través de un WebSocket cifrado.
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
@@ -13,7 +13,7 @@ Controla placas **ESP32** y **Raspberry Pi Pico W** desde la app [BlueGrays](htt
 - **Límites en el servidor.** El número de dispositivos, las variables, el historial de gráficas y la frecuencia de envío los controla el servidor; modificar el sketch no los evita.
 - **Resistente.** Reconexión automática de Wi-Fi y servidor, ping cada 25 s, los valores medidos sin conexión se envían al reconectar y el estado de los interruptores se recupera tras un corte de luz.
 
-Compatible: ESP32 (núcleo esp32 3.x) y Raspberry Pi Pico W / Pico 2 W (arduino-pico). ESP8266, más adelante.
+Compatible: ESP32 (núcleo esp32 3.x), ESP8266 (núcleo esp8266 3.x: NodeMCU, Wemos D1 mini) y Raspberry Pi Pico W / Pico 2 W (arduino-pico).
 
 ## Instalación
 

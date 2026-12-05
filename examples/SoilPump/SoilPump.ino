@@ -31,6 +31,11 @@ const int RELAY_PIN = 26;
 const int SOIL_PIN = 34;
 const int SOIL_DRY = 3200;  // kuru toprakta okunan değer / reading in dry soil
 const int SOIL_WET = 1300;  // ıslak toprakta okunan değer / reading in wet soil
+#elif defined(ARDUINO_ARCH_ESP8266)  // NodeMCU / Wemos D1 mini: GPIO numarası, kartta yazan D adı yorumda / GPIO number, the D label printed on the board in the comment
+const int RELAY_PIN = 5;  // D1
+const int SOIL_PIN = A0;  // ESP8266'da tek analog giriş / the only analog input on the ESP8266
+const int SOIL_DRY = 850;  // 10 bit ADC (0-1023): kuru toprakta okunan değer / 10-bit ADC (0-1023): reading in dry soil
+const int SOIL_WET = 400;  // ıslak toprakta okunan değer / reading in wet soil
 #else
 const int RELAY_PIN = 15;
 const int SOIL_PIN = 26;
@@ -54,7 +59,9 @@ void setup() {
   Serial.begin(115200);
   pinMode(RELAY_PIN, OUTPUT);
   setRelay(false);
-  analogReadResolution(12);
+#if !defined(ARDUINO_ARCH_ESP8266)
+  analogReadResolution(12);  // ESP8266'da yok, ADC hep 10 bit / not on the ESP8266, its ADC is always 10-bit
+#endif
 
   bg.setDebug(Serial);
   bg.setLanguage(BG_LANG_TR);

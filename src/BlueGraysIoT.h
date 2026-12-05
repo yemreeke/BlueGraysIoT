@@ -2,9 +2,9 @@
  * ╔══════════════════════════════════════════════════════════════╗
  * ║  BlueGrays IoT                                               ║
  * ║  BlueGrays · bluegrays.com                                   ║
- * ║  ESP32 ve Raspberry Pi Pico W kartlarını BlueGrays           ║
+ * ║  ESP32, ESP8266 ve Raspberry Pi Pico W kartlarını BlueGrays  ║
  * ║  uygulamasından güvenli WebSocket ile yönetir.               ║
- * ║  Control ESP32 and Raspberry Pi Pico W boards from the       ║
+ * ║  Control ESP32, ESP8266 and Raspberry Pi Pico W boards from  ║
  * ║  BlueGrays app over a secure WebSocket.                      ║
  * ╚══════════════════════════════════════════════════════════════╝
  *
@@ -17,17 +17,21 @@
 #include <Arduino.h>
 #include <functional>
 
-#if !defined(ARDUINO_ARCH_ESP32) && !defined(ARDUINO_ARCH_RP2040)
-#error "BlueGrays IoT yalnız ESP32 ve Raspberry Pi Pico W ile çalışır / BlueGrays IoT supports ESP32 and Raspberry Pi Pico W only."
+#if !defined(ARDUINO_ARCH_ESP32) && !defined(ARDUINO_ARCH_RP2040) && !defined(ARDUINO_ARCH_ESP8266)
+#error "BlueGrays IoT yalnız ESP32, ESP8266 ve Raspberry Pi Pico W ile çalışır / BlueGrays IoT supports ESP32, ESP8266 and Raspberry Pi Pico W only."
 #endif
 
+#if defined(ARDUINO_ARCH_ESP8266)
+#include <ESP8266WiFi.h>
+#else
 #include <WiFi.h>
+#endif
 #include <WebSocketsClient.h>
 #include <ArduinoJson.h>
 
 #include "BlueGraysIoTConfig.h"
 
-#define BLUEGRAYS_IOT_VERSION "0.1.0"
+#define BLUEGRAYS_IOT_VERSION "0.2.0"
 
 // Durum mesajlarının dili / Language of the status messages
 enum BlueGraysLanguage {

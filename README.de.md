@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-Steuere **ESP32** und **Raspberry Pi Pico W** mit der [BlueGrays](https://bluegrays.com)-App: Schalter, Schieberegler, Farbwähler und Live-Sensorwerte mit Diagrammen, über einen verschlüsselten WebSocket.
+Steuere **ESP32**, **ESP8266** und **Raspberry Pi Pico W** mit der [BlueGrays](https://bluegrays.com)-App: Schalter, Schieberegler, Farbwähler und Live-Sensorwerte mit Diagrammen, über einen verschlüsselten WebSocket.
 
 [English](README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
@@ -13,7 +13,7 @@ Steuere **ESP32** und **Raspberry Pi Pico W** mit der [BlueGrays](https://bluegr
 - **Grenzen auf dem Server.** Geräteanzahl, Variablen, Diagrammverlauf und Senderate prüft der Server. Änderungen am Sketch umgehen sie nicht.
 - **Robust im Alltag.** Automatische Wiederverbindung für WLAN und Server, Ping alle 25 s, offline gemessene Werte werden nachgereicht, Schalterzustände nach einem Stromausfall wiederhergestellt.
 
-Unterstützt: ESP32 (esp32-Core 3.x) und Raspberry Pi Pico W / Pico 2 W (arduino-pico). ESP8266 ist geplant.
+Unterstützt: ESP32 (esp32-Core 3.x), ESP8266 (esp8266-Core 3.x: NodeMCU, Wemos D1 mini) und Raspberry Pi Pico W / Pico 2 W (arduino-pico).
 
 ## Installation
 

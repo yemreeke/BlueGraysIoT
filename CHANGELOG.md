@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 · 2026-12-05
+
+- ESP8266 support (esp8266 core 3.x: NodeMCU, Wemos D1 mini and other ESP-12 boards). TLS uses BearSSL with the same bundled root certificates.
+- Every example now has ESP8266 pins (GPIO number, with the D label in a comment); SoilPump reads the 10-bit A0 input on the ESP8266.
+- The board reports `esp8266` in the `X-BG-Lib` header.
+
 ## 0.1.0 · 2026-11-06
 
 First preview.

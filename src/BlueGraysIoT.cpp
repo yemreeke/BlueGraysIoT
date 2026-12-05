@@ -48,6 +48,8 @@ void BlueGraysIoT::begin() {
   // The key only travels in this header and is never printed.
 #if defined(ARDUINO_ARCH_ESP32)
   const char *board = "esp32";
+#elif defined(ARDUINO_ARCH_ESP8266)
+  const char *board = "esp8266";
 #else
   const char *board = "rp2040";
 #endif
@@ -56,7 +58,7 @@ void BlueGraysIoT::begin() {
 
   if (_manageWifi) {
     WiFi.mode(WIFI_STA);
-#if defined(ARDUINO_ARCH_ESP32)
+#if defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
     WiFi.setAutoReconnect(true);
 #endif
     _log(F("connecting to Wi-Fi: "), F("Wi-Fi bağlanıyor: "), _ssid);
@@ -107,7 +109,7 @@ void BlueGraysIoT::_handleWifi() {
   }
   if (_manageWifi && millis() - _lastWifiTryMs > BG_WIFI_RETRY_MS) {
     _lastWifiTryMs = millis();
-#if defined(ARDUINO_ARCH_ESP32)
+#if defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
     WiFi.reconnect();
 #else
     WiFi.begin(_ssid, _pass);
@@ -121,7 +123,7 @@ void BlueGraysIoT::_handleTime() {
   if (!_timeStarted) {
     _timeStarted = true;
     if (!bgTimeIsValid()) {
-#if defined(ARDUINO_ARCH_ESP32)
+#if defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_ESP8266)
       configTime(0, 0, "pool.ntp.org", "time.google.com");
 #else
       NTP.begin("pool.ntp.org", "time.google.com");

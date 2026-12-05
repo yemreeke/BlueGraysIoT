@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-Control **ESP32** and **Raspberry Pi Pico W** boards from the [BlueGrays](https://bluegrays.com) app: switches, sliders, colors and live sensor values with charts, over a secure WebSocket.
+Control **ESP32**, **ESP8266** and **Raspberry Pi Pico W** boards from the [BlueGrays](https://bluegrays.com) app: switches, sliders, colors and live sensor values with charts, over a secure WebSocket.
 
 **English** · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
@@ -22,7 +22,7 @@ Control **ESP32** and **Raspberry Pi Pico W** boards from the [BlueGrays](https:
 |---|---|---|
 | ESP32 (Dev Module, WROOM, S3, C3) | [esp32 by Espressif](https://github.com/espressif/arduino-esp32) 3.x | supported |
 | Raspberry Pi Pico W / Pico 2 W | [arduino-pico by Earle Philhower](https://github.com/earlephilhower/arduino-pico) | supported |
-| ESP8266 | | planned |
+| ESP8266 (NodeMCU, Wemos D1 mini) | [esp8266 core 3.x](https://github.com/esp8266/Arduino) | supported |
 
 ## Install
 

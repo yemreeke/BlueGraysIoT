@@ -1,6 +1,6 @@
 # BlueGrays IoT
 
-Pilote tes cartes **ESP32** et **Raspberry Pi Pico W** depuis l'application [BlueGrays](https://bluegrays.com) : interrupteurs, curseurs, sélecteur de couleur et valeurs de capteurs en direct avec graphiques, via un WebSocket chiffré.
+Pilote tes cartes **ESP32**, **ESP8266** et **Raspberry Pi Pico W** depuis l'application [BlueGrays](https://bluegrays.com) : interrupteurs, curseurs, sélecteur de couleur et valeurs de capteurs en direct avec graphiques, via un WebSocket chiffré.
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
@@ -13,7 +13,7 @@ Pilote tes cartes **ESP32** et **Raspberry Pi Pico W** depuis l'application [Blu
 - **Limites côté serveur.** Nombre d'appareils, variables, historique des graphiques et fréquence d'envoi sont contrôlés par le serveur ; modifier le croquis ne les contourne pas.
 - **Robuste.** Reconnexion automatique au Wi-Fi et au serveur, ping toutes les 25 s, les valeurs mesurées hors ligne sont envoyées à la reconnexion et l'état des interrupteurs revient après une coupure de courant.
 
-Compatible : ESP32 (cœur esp32 3.x) et Raspberry Pi Pico W / Pico 2 W (arduino-pico). ESP8266 prévu.
+Compatible : ESP32 (cœur esp32 3.x), ESP8266 (cœur esp8266 3.x : NodeMCU, Wemos D1 mini) et Raspberry Pi Pico W / Pico 2 W (arduino-pico).
 
 ## Installation
 
