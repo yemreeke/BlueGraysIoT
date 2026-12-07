@@ -76,4 +76,22 @@
 #define BG_TIME_SYNC_TIMEOUT_MS 15000
 #endif
 
+// Fotoğraf ve olay yükleme (yalnız ESP32) / Photo and event upload (ESP32 only)
+#ifndef BG_API_HOST
+#define BG_API_HOST "backend.bluegrays.com"
+#endif
+#ifndef BG_API_PORT
+#define BG_API_PORT 443
+#endif
+#ifndef BG_PHOTO_PATH
+#define BG_PHOTO_PATH "/api/iot/device/photo"
+#endif
+// Sunucu da 200 KB ile sınırlar / the server limits it to 200 KB too
+#ifndef BG_PHOTO_MAX_BYTES
+#define BG_PHOTO_MAX_BYTES 204800
+#endif
+#ifndef BG_PHOTO_TIMEOUT_MS
+#define BG_PHOTO_TIMEOUT_MS 15000
+#endif
+
 #endif // BLUEGRAYS_IOT_CONFIG_H

@@ -4,7 +4,7 @@ Controlla schede **ESP32**, **ESP8266** e **Raspberry Pi Pico W** dall'app [Blue
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [日本語](README.ja.md) · [Português](README.pt.md)
 
-> **Stato: anteprima 0.2.** Il servizio BlueGrays IoT apre per fasi. Il riferimento completo dell'API è nel [README in inglese](README.md#api).
+> **Stato: anteprima 0.3.** Il servizio BlueGrays IoT apre per fasi. Il riferimento completo dell'API è nel [README in inglese](README.md#api).
 
 ## Cosa offre
 

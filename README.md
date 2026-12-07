@@ -6,7 +6,7 @@ Control **ESP32**, **ESP8266** and **Raspberry Pi Pico W** boards from the [Blue
 
 [Examples](#examples) · [API](#api) · [Protocol](extras/PROTOCOL.md) · [bluegrays.com](https://bluegrays.com)
 
-> **Status: 0.2 preview.** The BlueGrays IoT service is opening in stages. The API below is stable enough to build on; breaking changes will bump the minor version until 1.0.
+> **Status: 0.3 preview.** The BlueGrays IoT service is opening in stages. The API below is stable enough to build on; breaking changes will bump the minor version until 1.0.
 
 ## Why
 
@@ -86,6 +86,10 @@ BlueGrays IoT: connected (Workroom)
 | [RgbStrip](examples/RgbStrip) | WS2812B strip | RGB LED şerit |
 | [SoilPump](examples/SoilPump) | soil moisture sensor + relay + mini pump | Toprak nemi + pompa |
 | [ServoCurtain](examples/ServoCurtain) | SG90 servo | Servo ile perde |
+| [CameraPhoto](examples/CameraPhoto) | ESP32-CAM | Uzaktan fotoğraf |
+| [CameraMotion](examples/CameraMotion) | ESP32-CAM + PIR HC-SR501 | Hareket görünce fotoğraf |
+| [CameraLaser](examples/CameraLaser) | ESP32-CAM + laser + LDR module | Lazerli tuzak |
+| [CameraDistance](examples/CameraDistance) | ESP32-CAM + HC-SR04 | Mesafe tuzağı |
 
 ## API
 
@@ -118,7 +122,25 @@ void setServer(host, port, path);         // testing only
 void setRootCA(const char *pem);          // your own roots
 bool connected();
 BlueGraysState state();
+
+// Photos and events (ESP32 only)
+bool sendPhoto(const uint8_t *jpeg, size_t length, const char *reason = "manual");
+bool sendEvent(const char *reason);       // "motion", "laser", "distance": the phone is notified
+int lastPhotoStatus();                    // 201 stored, 413 too large, 429 too many, 0 no connection
 ```
+
+### ESP32-CAM
+
+```cpp
+#include <BlueGraysCamera.h>
+
+BlueGraysCamera cam;
+cam.begin(FRAMESIZE_SVGA, 12);     // quality 4-63, lower = better and bigger
+cam.setFlash(true);                // flash LED on GPIO 4
+cam.snap(bg, "manual");            // take a photo and send it (1-3 s)
+```
+
+Photos are limited on the server: 200 KB each, 6 per minute per device and a daily allowance; the app keeps the latest 20. On the AI Thinker board GPIO 13 and 14 are free; there is no analog input while Wi-Fi is on, so sensors are read digitally. Power it from a 5 V 2 A supply.
 
 Variable names are up to 24 characters and must match the template in the app. Unknown names are rejected by the server and reported through `onError` with the code `unknown_var`.
 

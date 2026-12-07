@@ -1,8 +1,8 @@
 {
   "name": "BlueGraysIoT",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Control ESP32, ESP8266 and Raspberry Pi Pico W boards from the BlueGrays app over a secure WebSocket.",
-  "keywords": "iot, websocket, esp32, esp8266, rp2040, pico-w, remote-control, bluegrays",
+  "keywords": "iot, websocket, esp32, esp32-cam, camera, esp8266, rp2040, pico-w, remote-control, bluegrays",
   "repository": { "type": "git", "url": "https://github.com/yemreeke/BlueGraysIoT.git" },
   "authors": [{ "name": "Yunus Emre Eke", "email": "info@bluegrays.com", "maintainer": true }],
   "license": "MIT",

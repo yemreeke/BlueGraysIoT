@@ -31,7 +31,7 @@
 
 #include "BlueGraysIoTConfig.h"
 
-#define BLUEGRAYS_IOT_VERSION "0.2.0"
+#define BLUEGRAYS_IOT_VERSION "0.3.0"
 
 // Durum mesajlarının dili / Language of the status messages
 enum BlueGraysLanguage {
@@ -91,6 +91,21 @@ public:
 
   // Sayılarda en küçük değişim (ör. 0.1 °C) / Minimum change for numbers
   void setDeadband(const char *key, float delta);
+
+  // ── Fotoğraf ve olay bildirimi (yalnız ESP32) / Photo and event notice (ESP32 only) ──
+  // JPEG'i HTTPS ile gönderir; uygulamada son fotoğraf olarak görünür. reason "manual" dışında bir
+  // olaysa ("motion", "laser", "distance") telefona bildirim de gider. En fazla BG_PHOTO_MAX_BYTES.
+  // Sends a JPEG over HTTPS; it shows up as the latest photo in the app. When reason is an event
+  // ("motion", "laser", "distance") rather than "manual", the phone gets a notification too.
+  // At most BG_PHOTO_MAX_BYTES. Blocks for 1-3 s while uploading.
+  bool sendPhoto(const uint8_t *jpeg, size_t length, const char *reason = "manual");
+  // Fotoğrafsız olay bildirimi (ör. kamera hazır değilse) / Event notice without a photo (e.g. no camera)
+  bool sendEvent(const char *reason);
+  // Son yüklemenin HTTP kodu: 201 kaydedildi, 413 büyük, 429 sınır, 0 bağlantı yok
+  // HTTP status of the last upload: 201 stored, 413 too large, 429 limit, 0 no connection
+  int lastPhotoStatus() const { return _photoStatus; }
+  // Test için farklı API sunucusu / A different API server, for testing
+  void setApiServer(const char *host, uint16_t port = 443) { _apiHost = host; _apiPort = port; }
 
   // ── Olaylar / Events ─────────────────────────────────────────────
   void onConnect(BlueGraysEventHandler handler) { _onConnect = handler; }
@@ -167,6 +182,10 @@ private:
   bool _timeStarted = false;
   char _deviceName[33];
 
+  const char *_apiHost = BG_API_HOST;
+  uint16_t _apiPort = BG_API_PORT;
+  int _photoStatus = 0;
+
   Var *_find(const char *key);
   Var *_findOrAdd(const char *key, VarType type, bool isCommand);
   void _setState(BlueGraysState s);
@@ -182,6 +201,7 @@ private:
   bool _queue(Var *v, float num, const char *text);
   void _flush();
   bool _transmit(Var *v);
+  bool _upload(const uint8_t *data, size_t length, const char *reason);
   void _log(const __FlashStringHelper *en, const __FlashStringHelper *tr, const char *extra = nullptr);
   static bool _parseColor(const char *hex, uint8_t &r, uint8_t &g, uint8_t &b);
 };

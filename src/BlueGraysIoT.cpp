@@ -20,6 +20,10 @@
 #include <time.h>
 #include <math.h>
 #include <string.h>
+#if defined(ARDUINO_ARCH_ESP32)
+#include <WiFiClientSecure.h>
+#include <HTTPClient.h>
+#endif
 
 // Saat geçerli mi (2024 sonrası) / Is the clock valid (after 2024)
 static bool bgTimeIsValid() { return time(nullptr) > 1704067200; }
@@ -439,6 +443,92 @@ bool BlueGraysIoT::_transmit(Var *v) {
   v->hasPending = false;
   v->lastSentMs = millis();
   return true;
+}
+
+// ── Fotoğraf ve olay / Photo and event ───────────────────────────
+
+bool BlueGraysIoT::sendPhoto(const uint8_t *jpeg, size_t length, const char *reason) {
+  if (!jpeg || length == 0) {
+    _log(F("photo is empty"), F("fotoğraf boş"));
+    _photoStatus = 400;
+    return false;
+  }
+  return _upload(jpeg, length, reason);
+}
+
+bool BlueGraysIoT::sendEvent(const char *reason) {
+  return _upload(nullptr, 0, reason);
+}
+
+bool BlueGraysIoT::_upload(const uint8_t *data, size_t length, const char *reason) {
+#if defined(ARDUINO_ARCH_ESP32)
+  // Neden yalnız küçük harf ve alt çizgi / reason is lowercase letters and underscore only
+  char why[17];
+  size_t n = 0;
+  for (const char *p = reason ? reason : ""; *p && n < sizeof(why) - 1; p++) {
+    if ((*p >= 'a' && *p <= 'z') || *p == '_') why[n++] = *p;
+  }
+  why[n] = '\0';
+  if (!n) snprintf(why, sizeof(why), "%s", "manual");
+
+  if (WiFi.status() != WL_CONNECTED) {
+    _log(F("photo not sent: no Wi-Fi"), F("fotoğraf gönderilmedi: Wi-Fi yok"));
+    _photoStatus = 0;
+    return false;
+  }
+  if (length > BG_PHOTO_MAX_BYTES) {
+    _log(F("photo is too large, lower the quality or the frame size"),
+         F("fotoğraf çok büyük, kaliteyi ya da boyutu düşür"));
+    _photoStatus = 413;
+    return false;
+  }
+
+  WiFiClientSecure client;
+  client.setCACert(_rootCA);
+  HTTPClient http;
+  char url[160];
+  snprintf(url, sizeof(url), "https://%s:%u%s?r=%s", _apiHost, (unsigned)_apiPort, BG_PHOTO_PATH, why);
+  if (!http.begin(client, url)) {
+    _photoStatus = 0;
+    return false;
+  }
+  http.setTimeout(BG_PHOTO_TIMEOUT_MS);
+  http.setUserAgent("BlueGraysIoT/" BLUEGRAYS_IOT_VERSION " esp32");
+  // Anahtar yalnız bu başlıkta gider, yazdırılmaz / the key only travels in this header and is never printed
+  String auth = "Bearer ";
+  auth += _key ? _key : "";
+  http.addHeader("Authorization", auth);
+  int code;
+  if (length) {
+    http.addHeader("Content-Type", "image/jpeg");
+    code = http.POST(const_cast<uint8_t *>(data), length);
+  } else {
+    code = http.POST((uint8_t *)nullptr, 0);
+  }
+  http.end();
+  _photoStatus = code < 0 ? 0 : code;
+
+  char extra[24];
+  snprintf(extra, sizeof(extra), " (%d)", code);
+  if (code >= 200 && code < 300) {
+    if (length) _log(F("photo sent"), F("fotoğraf gönderildi"), extra);
+    else _log(F("event sent"), F("olay gönderildi"), extra);
+    return true;
+  }
+  if (code == 429) _log(F("too many photos, wait a little"), F("çok fazla fotoğraf, biraz bekle"), extra);
+  else if (code == 413) _log(F("photo is too large"), F("fotoğraf çok büyük"), extra);
+  else if (code == 401) _log(F("photo refused: renew the key in the app"), F("fotoğraf reddedildi: uygulamada anahtarı yenile"), extra);
+  else if (code == 403) _log(F("photos are not open for this device"), F("bu cihazda fotoğraf kapalı"), extra);
+  else _log(F("photo could not be sent"), F("fotoğraf gönderilemedi"), extra);
+  return false;
+#else
+  (void)data;
+  (void)length;
+  (void)reason;
+  _log(F("photos need an ESP32 board"), F("fotoğraf için ESP32 kartı gerekir"));
+  _photoStatus = 0;
+  return false;
+#endif
 }
 
 // ── Yardımcılar / Helpers ────────────────────────────────────────

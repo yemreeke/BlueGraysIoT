@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 · 2026-12-24
+
+- ESP32-CAM photos: `BlueGraysCamera` (AI Thinker pins, PSRAM frame buffers, flash LED on GPIO 4) with `snap()`, which lowers the JPEG quality and retries when a frame is over the size limit.
+- `sendPhoto()` uploads a JPEG (up to 200 KB) over HTTPS with the device key; `sendEvent()` sends an event without a photo. A reason other than `manual` (`motion`, `laser`, `distance`) notifies the phone. ESP32 only; other boards log a message and return false.
+- `lastPhotoStatus()` and `setApiServer()`.
+- Four camera examples: CameraPhoto, CameraMotion (PIR), CameraLaser (laser + LDR module) and CameraDistance (HC-SR04 with a threshold from the app).
+- CI also compiles for the AI Thinker ESP32-CAM; camera examples are skipped on ESP8266 and Pico W.
+
 ## 0.2.0 · 2026-12-05
 
 - ESP8266 support (esp8266 core 3.x: NodeMCU, Wemos D1 mini and other ESP-12 boards). TLS uses BearSSL with the same bundled root certificates.

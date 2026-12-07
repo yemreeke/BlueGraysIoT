@@ -4,7 +4,7 @@
 
 [English](README.md) · **Türkçe** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
-> **Durum: 0.2 önizleme.** BlueGrays IoT hizmeti aşama aşama açılıyor. 1.0'a kadar uyumsuz değişiklikler ara sürüm numarasını artırır.
+> **Durum: 0.3 önizleme.** BlueGrays IoT hizmeti aşama aşama açılıyor. 1.0'a kadar uyumsuz değişiklikler ara sürüm numarasını artırır.
 
 ## Neden
 

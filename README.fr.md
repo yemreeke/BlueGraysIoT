@@ -4,7 +4,7 @@ Pilote tes cartes **ESP32**, **ESP8266** et **Raspberry Pi Pico W** depuis l'app
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
-> **État : préversion 0.2.** Le service BlueGrays IoT ouvre par étapes. La référence complète de l'API se trouve dans le [README anglais](README.md#api).
+> **État : préversion 0.3.** Le service BlueGrays IoT ouvre par étapes. La référence complète de l'API se trouve dans le [README anglais](README.md#api).
 
 ## Ce qu'elle apporte
 
