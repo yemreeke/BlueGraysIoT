@@ -4,7 +4,7 @@ Steuere **ESP32**, **ESP8266** und **Raspberry Pi Pico W** mit der [BlueGrays](h
 
 [English](README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
-> **Status: Vorschau 0.1.0.** Der BlueGrays-IoT-Dienst startet schrittweise. Die vollständige API-Beschreibung steht im [englischen README](README.md#api).
+> **Status: Vorschau 0.2.** Der BlueGrays-IoT-Dienst startet schrittweise. Die vollständige API-Beschreibung steht im [englischen README](README.md#api).
 
 ## Was die Bibliothek kann
 

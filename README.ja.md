@@ -4,7 +4,7 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **日本語** · [Português](README.pt.md)
 
-> **状態：プレビュー版 0.1.0。** BlueGrays IoT サービスは段階的に公開中です。API の詳細は[英語版 README](README.md#api) を参照してください。
+> **状態：プレビュー版 0.2。** BlueGrays IoT サービスは段階的に公開中です。API の詳細は[英語版 README](README.md#api) を参照してください。
 
 ## 特長
 

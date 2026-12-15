@@ -6,7 +6,7 @@ Control **ESP32**, **ESP8266** and **Raspberry Pi Pico W** boards from the [Blue
 
 [Examples](#examples) · [API](#api) · [Protocol](extras/PROTOCOL.md) · [bluegrays.com](https://bluegrays.com)
 
-> **Status: 0.1.0 preview.** The BlueGrays IoT service is opening in stages. The API below is stable enough to build on; breaking changes will bump the minor version until 1.0.
+> **Status: 0.2 preview.** The BlueGrays IoT service is opening in stages. The API below is stable enough to build on; breaking changes will bump the minor version until 1.0.
 
 ## Why
 
